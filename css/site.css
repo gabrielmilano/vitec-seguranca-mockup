@@ -247,7 +247,17 @@ p { text-wrap: pretty; }
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: center;
     max-width: var(--larg); margin: 0 auto; padding: 40px 48px; border-radius: 12px; color: #fff; background: var(--grafite-2);
 }
-.final__dentro img { width: 110px; height: auto; }
+.final__dentro { position: relative; grid-template-columns: 140px minmax(0, 1fr) auto; }
+.final { padding-top: 200px; }
+.final { background: linear-gradient(var(--branco) calc(50% + 100px), var(--grafite) calc(50% + 100px)); }
+/* personagem da Vitec saindo da faixa */
+.final__boneco { position: relative; align-self: stretch; }
+.final__boneco img { position: absolute; left: 4px; bottom: -40px; width: auto; height: 390px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .22)); }
+.balao {
+    position: absolute; left: 118px; top: -196px; z-index: 2; padding: 10px 14px; border-radius: 12px 12px 12px 3px;
+    font-weight: 700; font-size: .92rem; white-space: nowrap; color: var(--grafite); background: var(--branco);
+    box-shadow: 0 10px 30px -10px rgba(28, 31, 36, .45), inset 0 -3px 0 var(--ouro);
+}
 .final h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); }
 .final p { margin-top: 8px; color: #B9C1CA; }
 .final__acoes { display: grid; gap: 10px; justify-items: center; }
@@ -361,7 +371,10 @@ p { text-wrap: pretty; }
     .passos li::before { display: none; }
     .duvidas__grade { grid-template-columns: minmax(0, 1fr); }
     .final__dentro { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; text-align: left; }
-    .final__dentro img { width: 84px; }
+    .final { padding-top: 150px; }
+    .final__boneco { position: absolute; right: 18px; bottom: 100%; width: 70px; height: 0; }
+    .final__boneco img { left: auto; right: 0; bottom: -6px; height: 214px; }
+    .balao { left: auto; right: 64px; top: -190px; font-size: .86rem; border-radius: 12px 12px 3px 12px; }
     .final__acoes { justify-items: stretch; }
     .rodape { padding-bottom: 104px; }
     .rodape__dentro { grid-template-columns: minmax(0, 1fr); }

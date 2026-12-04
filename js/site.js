@@ -88,6 +88,13 @@
             gsap.from(el, { opacity: 0, y: y * 1.5, duration: .8, delay: i * .08, ease: "power3.out", scrollTrigger: { trigger: ".situacoes__grade", start: "top 85%", once: true } });
         });
 
+        /* personagem sobe da faixa e o balão aparece */
+        if (document.querySelector(".final__boneco")) {
+            var tb = gsap.timeline({ scrollTrigger: { trigger: ".final", start: "top 80%", once: true } });
+            tb.from(".final__boneco img", { y: reduz ? 0 : 60, opacity: 0, duration: .9, ease: "power3.out" })
+              .from(".balao", { scale: reduz ? 1 : .6, opacity: 0, transformOrigin: "0% 100%", duration: .5, ease: "back.out(2)" }, "-=.3");
+        }
+
         if (!planta) return;
         var paredes = document.querySelectorAll(".pl-paredes rect, .pl-paredes line, .pl-garagem");
         var mm = gsap.matchMedia();
